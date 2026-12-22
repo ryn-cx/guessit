@@ -1463,6 +1463,35 @@
   source: Blu-ray
   screen_size: 1080p
 
+# Ordinal split from the opening/ending token by a dash.
+? '[WBDP] Yama no Susume (Complete) [BD][1080p-FLAC][HEVC]/Season 2/[WBDP] S2 - ED - 2 [BD][1080p-FLAC][HEVC] [A50805CF].mkv'
+: title: Yama no Susume
+  season: 2
+  other: Ending Credits
+  credits_number: '2'
+  -episode: 2
+  source: Blu-ray
+  screen_size: 1080p
+  release_group: WBDP
+  crc32: A50805CF
+  type: episode
+
+? '[Group] Show - ED - 2v2 [1080p].mkv'
+: title: Show
+  other: Ending Credits
+  credits_number: '2'
+  version: 2
+  screen_size: 1080p
+  release_group: Group
+
+# A resolution after the dash is not an ordinal and does not hide the opening token.
+? '[Group] Show - OP - 1080p.mkv'
+: title: Show
+  other: Opening Credits
+  -credits_number: '10'
+  screen_size: 1080p
+  release_group: Group
+
 # Bare uppercase OP token (anime opening, no ordinal).
 ? '[GHOST] Saga of Tanya the Evil - OP [BDRip 1920x1080 x264][FB85D2DA].mkv'
 : title: Saga of Tanya the Evil

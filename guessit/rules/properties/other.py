@@ -92,9 +92,15 @@ def _has_vr_context(matches: Matches, filepart: Match) -> bool:
 #: ``[^\W\d_]`` (a letter) avoids a ``-`` range, which the ``dash`` abbreviation
 #: would otherwise rewrite into a broken nested character set.
 _CREDITS_NUMBER = r"(?P<credits_number>\d+(?:(?![vV]\d)[^\W\d_])?)?"
+#: Optional dash that splits an opening/ending token from its ordinal, e.g. ``ED - 2``.
+#: ``\x2d`` is a literal dash that the ``dash`` abbreviation does not rewrite into a
+#: separator class, so a plain space (``OP 2``) does not qualify. The ordinal must be one or
+#: two digits that end the token, optionally with a version (``ED - 2v2``), so
+#: ``OP - 1080p`` keeps the bare ``OP`` match.
+_CREDITS_NUMBER_DASH = r"(?:-*\x2d-*(?=\d{1,2}(?:[vV]\d+)?(?![^\W_])))?"
 #: Optional version suffix glued to an opening/ending token, e.g. ``v2`` in ``ED2v2``.
 _CREDITS_VERSION = r"(?:-?[vV](?P<version>\d+))?"
-_CREDITS_SUFFIX = _CREDITS_NUMBER + _CREDITS_VERSION
+_CREDITS_SUFFIX = _CREDITS_NUMBER_DASH + _CREDITS_NUMBER + _CREDITS_VERSION
 
 
 def _format_credits_number(value: str) -> str:
