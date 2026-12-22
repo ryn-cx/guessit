@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     from rebulk.match import Match, Matches
 
 
+# TODO: Validate
 def _parent_title_hole(matches: Matches, start: int, end: int) -> Match | None:
     """Title hole in a parent filepart, keeping a dash-joined name (e.g. "Adam-12") whole.
 
@@ -55,6 +56,11 @@ def _parent_title_hole(matches: Matches, start: int, end: int) -> Match | None:
             hole.end = next_hole.end
         else:
             break
+    # A bracket group in front of the name is the release group, not a part of the title
+    # ("[Group] Show/S01E02.mkv"). A name that is entirely inside the brackets is kept.
+    for group in matches.markers.range(start, end, lambda marker: marker.name == "group"):
+        if group.start <= hole.start < group.end and input_string[group.end : hole.end].strip(seps):
+            hole.start = group.end
     return hole
 
 

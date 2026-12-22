@@ -5251,6 +5251,64 @@
   screen_size: 1080p
   type: episode
 
+# Season marker and episode number separated by a spaced dash, followed by an episode title
+? "[WBDP] Yama no Susume (Complete) [BD][1080p-FLAC][HEVC]/Season 3/[WBDP] S3 - 08 - A Pair of Plans [BD][1080p-FLAC][HEVC] [AB0E3D99].mkv"
+: title: Yama no Susume
+  season: 3
+  episode: 8
+  episode_title: A Pair of Plans
+  release_group: WBDP
+  other: Complete
+  source: Blu-ray
+  screen_size: 1080p
+  audio_codec: FLAC
+  video_codec: H.265
+  video_profile: High Efficiency Video Coding
+  crc32: AB0E3D99
+  container: mkv
+  mimetype: video/x-matroska
+  type: episode
+
+? "[WBDP] Yama no Susume S3 - 08 - A Pair of Plans [1080p].mkv"
+? "[WBDP]_Yama_no_Susume_S3_-_08_-_A_Pair_of_Plans_[1080p].mkv"
+? "[WBDP] Yama no Susume/[WBDP] S3 - 08 - A Pair of Plans [1080p].mkv"
+: title: Yama no Susume
+  season: 3
+  episode: 8
+  episode_title: A Pair of Plans
+  release_group: WBDP
+  screen_size: 1080p
+  type: episode
+
+# The number is the whole name after the season, and the title is in the parent directory
+? Show Name/S3 - 08.mkv
+? Show Name/Season 3/S3 - 08 [1080p].mkv
+: title: Show Name
+  season: 3
+  episode: 8
+  type: episode
+
+# A number followed by a word starts the episode title
+? Show Name S01 - 24 Hours in Vegas.mkv
+: title: Show Name
+  season: 1
+  episode_title: 24 Hours in Vegas
+  -episode: 24
+  type: episode
+
+# A leading bracket group in the parent directory is not a part of the title
+? "[Group] Show Name/S01E02.mkv"
+: title: Show Name
+  season: 1
+  episode: 2
+  type: episode
+
+? "[Show Name]/S01E02.mkv"
+: title: Show Name
+  season: 1
+  episode: 2
+  type: episode
+
 # --- #813: hyphenated / compound titles kept whole, not split into release_group ---
 
 # leading hyphenated title with a season/episode anchor after it (upstream #634/#640)

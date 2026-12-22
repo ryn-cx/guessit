@@ -87,6 +87,7 @@ def _split_words(entries: list[Any]) -> tuple[list[str], list[str]]:
     return words, numfirst
 
 
+# TODO: Validate
 def episodes(config: dict[str, Any]) -> Rebulk:
     """
     Builder for rebulk object.
@@ -329,6 +330,18 @@ def episodes(config: dict[str, Any]) -> Rebulk:
         build_or_pattern(season_markers + discrete_separators + range_separators, name="seasonSeparator", escape=True)
         + r"(?P<season>\d+)"
     ).repeater("*")
+
+    # "S3 - 08 - Episode title", "S3 - 08 [1080p]" (anime releases). The dash needs a separator on both
+    # sides, because "S01-03" is a season range. The number must be followed by another spaced dash, a
+    # bracket or the end of the name, because "S01 - 24 Hours" is a season followed by an episode title.
+    rebulk.regex(
+        build_or_pattern(season_markers, name="seasonMarker")
+        + r"(?P<season>\d+)@+-@+(?P<episode>\d{2,3})"
+        + r"(?=@+-@|@*[\[(]|(?:\.\w+)?$)",
+        tags=["SxxExx"],
+        validator={"__parent__": seps_surround},
+        disabled=is_season_episode_disabled,
+    )
 
     # Compact non-English season/episode marker: "T02E22", "T01XE08" (Spanish/Portuguese).
     # Restricted to a "t" prefix immediately followed by an episode marker so a lone
